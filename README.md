@@ -34,17 +34,17 @@ Other collected features like Brand, Processor, GPU, and Operating System were n
 🛠️ Technologies Used
 Python
 
-Streamlit (for web app deployment)
+- Streamlit (for web app deployment)
 
-Boosting Algorithms (Gradient Boosting, AdaBoost, XGBoost, LightGBM)
+- Boosting Algorithms (Gradient Boosting, AdaBoost, XGBoost, LightGBM)
 
-Scikit-learn
+- Scikit-learn
 
-NumPy
+- NumPy
 
-Pandas
+- Pandas
 
-Joblib (for saving the trained model)
+- Joblib (for saving the trained model)
 
 🛠️ Project Workflow:
 
