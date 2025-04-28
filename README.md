@@ -29,8 +29,7 @@ Features used for prediction:
 
 Other collected features like Brand, Processor, GPU, and Operating System were not used in the final model.
 
-🛠️ Technologies Used
-:
+
 
 🛠️ Technologies Used
 Python
@@ -47,12 +46,16 @@ Pandas
 
 Joblib (for saving the trained model)
 
-🛠️ Project Workflow
+🛠️ Project Workflow:
+
 1.Data Preprocessing: Selected the 7 most impactful numerical features for price prediction.
+
 
 2.Model Training: Used an XGBoost Regressor model for high accuracy and robustness.
 
+
 3.Model Saving: Saved the trained model using Joblib.
+
 
 4.Web Application: Built an interactive front-end using Streamlit for real-time predictions.
 
