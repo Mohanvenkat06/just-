@@ -32,7 +32,7 @@ Other collected features like Brand, Processor, GPU, and Operating System were n
 
 
 🛠️ Technologies Used
-Python
+Python:
 
 - Streamlit (for web app deployment)
 
