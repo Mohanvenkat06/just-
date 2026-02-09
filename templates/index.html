@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ML Model Performance & Sales Analytics Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    />
+    <style>
+      body {
+        background: #f5f7fb;
+      }
+      .hero {
+        background: linear-gradient(120deg, #1b3358, #255fa1);
+        color: #fff;
+        border-radius: 1rem;
+        padding: 2.5rem;
+      }
+      .stat-card {
+        background: #fff;
+        border-radius: 1rem;
+        padding: 1.25rem;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+      }
+      .chart-card {
+        background: #fff;
+        border-radius: 1rem;
+        padding: 1.5rem;
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+      }
+      .table thead th {
+        background: #1b3358;
+        color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container py-4">
+      <div class="hero mb-4">
+        <h1 class="display-6 fw-semibold">ML Model Performance & Sales Analytics</h1>
+        <p class="lead mb-0">
+          A browser-ready Flask dashboard showing major ML model scores alongside a
+          1,000-row sales dataset.
+        </p>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-md-4">
+          <div class="stat-card">
+            <h6 class="text-muted">Total Revenue</h6>
+            <h3 class="fw-semibold">${{ summary.total_revenue | round(2) }}</h3>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="stat-card">
+            <h6 class="text-muted">Average Order Value</h6>
+            <h3 class="fw-semibold">${{ summary.average_order | round(2) }}</h3>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="stat-card">
+            <h6 class="text-muted">Total Orders</h6>
+            <h3 class="fw-semibold">{{ summary.total_orders }}</h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-md-6">
+          <div class="stat-card">
+            <h6 class="text-muted">Top Region</h6>
+            <h4 class="fw-semibold">{{ summary.top_region }}</h4>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="stat-card">
+            <h6 class="text-muted">Top Category</h6>
+            <h4 class="fw-semibold">{{ summary.top_category }}</h4>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="chart-card">
+            <div id="accuracyPlot"></div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="chart-card">
+            <div id="metricPlot"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4 mt-1">
+        <div class="col-lg-6">
+          <div class="chart-card">
+            <div id="salesPlot"></div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="chart-card">
+            <div id="categoryPlot"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4 mt-1">
+        <div class="col-lg-6">
+          <div class="chart-card">
+            <div id="channelPlot"></div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="chart-card">
+            <h5 class="mb-3">Model Score Table</h5>
+            <div class="table-responsive">
+              <table class="table table-hover align-middle">
+                <thead>
+                  <tr>
+                    <th>Model</th>
+                    <th>Accuracy</th>
+                    <th>Precision</th>
+                    <th>Recall</th>
+                    <th>F1</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for row in model_scores %}
+                  <tr>
+                    <td>{{ row.model }}</td>
+                    <td>{{ "%.2f" | format(row.accuracy) }}</td>
+                    <td>{{ "%.2f" | format(row.precision) }}</td>
+                    <td>{{ "%.2f" | format(row.recall) }}</td>
+                    <td>{{ "%.2f" | format(row.f1) }}</td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <script>
+      const accuracyPlot = {{ accuracy_plot | safe }};
+      const metricPlot = {{ metric_plot | safe }};
+      const salesPlot = {{ sales_plot | safe }};
+      const categoryPlot = {{ category_plot | safe }};
+      const channelPlot = {{ channel_plot | safe }};
+
+      Plotly.newPlot("accuracyPlot", accuracyPlot.data, accuracyPlot.layout, { responsive: true });
+      Plotly.newPlot("metricPlot", metricPlot.data, metricPlot.layout, { responsive: true });
+      Plotly.newPlot("salesPlot", salesPlot.data, salesPlot.layout, { responsive: true });
+      Plotly.newPlot("categoryPlot", categoryPlot.data, categoryPlot.layout, { responsive: true });
+      Plotly.newPlot("channelPlot", channelPlot.data, channelPlot.layout, { responsive: true });
+    </script>
+  </body>
+</html>
